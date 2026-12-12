@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SinSational Sweet Treats</title>
+<meta name="claude:search" content="Website for SinSational Sweet Treats, a sweets business in Glenn Heights, Texas. Visitors pick cakes from the Christmas dessert menu, see the total, and text the order. Pink, baby blue and white bakery design with sprinkles.">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;color-scheme:light;--pink:#e83e8c;--deep:#a80f57;--blue:#bfe8f7;--white:#fff;--ink:#4a0d2b;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--blue:#17394a;--white:#2a0c1b;--ink:#ffeaf3;--deep:#ff8fc1}}
+:root[data-theme="dark"]{color-scheme:dark;--blue:#17394a;--white:#2a0c1b;--ink:#ffeaf3;--deep:#ff8fc1}
+*{box-sizing:inherit}
+body{margin:0;background:var(--white);color:var(--ink);font:500 1rem/1.55 Nunito,system-ui,sans-serif}
+.wrap{max-width:34rem;margin:auto}
+.hero{background:var(--pink);position:relative;overflow:hidden}
+.hero img{display:block;width:100%}
+h1{font:400 clamp(2.6rem,12vw,4rem)/1.5 Pacifico,cursive;color:#fff;text-align:center;margin:0;padding:3rem 1rem 2rem;text-shadow:0 0 8px #fff,0 0 22px #ff9ccb,0 3px 0 #a80f57}
+.about{text-align:center;padding:0 1.25rem}
+i{position:absolute;width:5px;height:14px;border-radius:9px;pointer-events:none;animation:blow 1.8s ease-out forwards}
+@keyframes blow{to{transform:translate(var(--x),var(--y)) rotate(300deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){i{display:none}}
+.drip{height:28px;background:radial-gradient(circle at 50% 0,var(--pink) 20px,transparent 21px) 0 0/44px 28px repeat-x}
+.book{margin:1rem;padding:1.5rem 1rem;text-align:center;background:var(--blue);border-radius:50% 50% 24px 24px/80px 80px 24px 24px}
+h2{font:400 1.9rem/1.5 Pacifico,cursive;color:var(--deep);margin:.2rem 0;text-align:center}
+h3{font:400 1.45rem/1.5 Pacifico,cursive;margin:0;display:flex;justify-content:space-between;color:var(--deep)}
+.shelf{margin:1.25rem 1rem;padding:1rem 1rem 1.25rem;border-bottom:10px solid var(--pink);background:var(--blue);border-radius:24px 24px 4px 4px}
+.shelf p{margin:0 0 .5rem}
+.fl{display:flex;flex-wrap:wrap;gap:.5rem}
+button{font:800 .95rem Nunito,system-ui,sans-serif;padding:.6rem 1rem;border-radius:99px;border:2px solid var(--pink);background:var(--white);color:var(--ink);cursor:pointer}
+button[aria-pressed="true"]{background:#c9145f;color:#fff}
+button[aria-pressed="true"]::before{content:"✓ "}
+:focus-visible{outline:3px solid #2596be;outline-offset:2px}
+.note{text-align:center;padding:0 1rem;font-weight:800}
+a{color:var(--deep)}
+.links{text-align:center;padding:1rem 1rem 8rem;overflow-wrap:anywhere}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#a80f57;color:#fff;padding:.75rem 1rem calc(.75rem + env(safe-area-inset-bottom,0px))}
+.bar div{max-width:32rem;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:1rem;font-weight:800}
+.bar a{background:#fff;color:#a80f57;padding:.7rem 1.2rem;border-radius:99px;text-decoration:none;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero" id="hero"><h1>SinSational Sweet Treats</h1></header>
+<div class="drip"></div>
+<section class="about"><h2>About us</h2><p>SinSational Sweet Treats, LLC is a sweets business in Glenn Heights, Texas. We specialize in all events, with treats made to share: pound cakes, bundt cakes and our layered cheesecake cakes. Tell us what you’re celebrating and we’ll talk through your order.</p></section>
+<section class="book"><h2>Now booking</h2><strong>January, February &amp; March.<br>Limited availability.</strong></section>
+<h2>Christmas dessert menu</h2>
+<p class="note">Tap the flavors you want. Each tap adds one cake.</p>
+<main id="menu"></main>
+<p class="note">Pre-order only. All sales final, no cancellations.</p>
+<div class="links"><a href="https://instagram.com/sinsational_sweet_treats" target="_blank" rel="noopener">Instagram</a> | <a href="mailto:sinsationalsweettreats18@gmail.com">Email us</a> | <a href="https://maps.app.goo.gl/4TH2KLB2e6JDSm697" target="_blank" rel="noopener">Glenn Heights, TX</a><br>100% of 33 Facebook reviews recommend us</div>
+</div>
+<aside class="bar"><div><span id="sum" aria-live="polite"></span><a id="send"></a></div></aside>
+<script>
+const M=[["Pound cake",55,"",["Sweet potato","Cream cheese","Peach cobbler"]],["Bundt cake",40,"",["Strawberry crunch","Cinnamon roll","Christmas sugar cookie"]],["Cheesecake cake",85,"2 layers of cake, 1 layer of cheesecake. Serves 10–12.",["Strawberry crunch","Banana pudding","Cookies n’ cream","Biscoff"]]];
+const picked=new Map();
+function update(){
+let t=0,l=[];picked.forEach((p,n)=>{t+=p;l.push(n)});
+document.getElementById("sum").textContent=l.length?l.length+(l.length>1?" cakes, $":" cake, $")+t:"Text (469) 554-0431";
+const a=document.getElementById("send");
+a.textContent=l.length?"Text my order":"Text us";
+a.href="sms:+14695540431"+(l.length?"?&body="+encodeURIComponent("Hi! I’d like to pre-order:\n- "+l.join("\n- ")+"\nTotal: $"+t):"");
+}
+M.forEach(([name,price,info,flavors])=>{
+const s=document.createElement("section");s.className="shelf";
+s.innerHTML="<h3><span>"+name+"</span><span>$"+price+"</span></h3><p>"+info+"</p><div class='fl'></div>";
+flavors.forEach(f=>{const b=document.createElement("button"),k=f+" "+name.toLowerCase();b.textContent=f;b.setAttribute("aria-pressed","false");
+b.onclick=()=>{const on=!picked.has(k);on?picked.set(k,price):picked.delete(k);b.setAttribute("aria-pressed",on);update()};
+s.lastChild.append(b)});
+document.getElementById("menu").append(s)});
+update();
+const h=document.getElementById("hero");
+for(let n=0;n<60;n++){const e=document.createElement("i");e.style.cssText="left:50%;top:55%;background:"+["#fff","#bfe8f7","#ffd1e6","#ffe066"][n%4]+";--x:"+(Math.random()*360-180)+"px;--y:"+(Math.random()*300-180)+"px;animation-delay:"+Math.random()*.6+"s";h.append(e);setTimeout(()=>e.remove(),2600)}
+</script>
+</body>
+</html>
